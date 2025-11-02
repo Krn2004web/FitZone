@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitZone - Your Dashboard</title>
+    <link rel="stylesheet" href="fitnessplan.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">FitZone</div>
+            <ul class="nav-links">
+                <li><a href="#" class="active">Dashboard</a></li>
+                <li><a href="#" onclick="showMembership()">Membership</a></li>
+                <li><a href="#">Progress</a></li>
+                <li><a href="#">Profile</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Dashboard Content -->
+    <div class="container" id="dashboardContent">
+        <div class="welcome-section">
+            <h1>Welcome back, <span id="userName">Champion</span>! 💪</h1>
+            <p>Your personalized fitness plan based on your goal: <strong id="userGoal">Weight Loss</strong></p>
+        </div>
+
+        <!-- Exercise Plan Section -->
+        <div class="section exercise-section">
+            <h2>🏋️ Your Exercise Plan</h2>
+            <div class="cards-grid" id="exerciseCards">
+                <!-- Exercises will be loaded dynamically -->
+            </div>
+        </div>
+
+        <!-- Diet Plan Section -->
+        <div class="section diet-section">
+            <h2>🍽️ Your Indian Diet Plan</h2>
+            <div class="diet-plan" id="dietPlan">
+                <!-- Diet plan will be loaded dynamically -->
+            </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="stats-section">
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-info">
+                    <h3>BMI</h3>
+                    <p id="bmiValue">22.5</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🎯</div>
+                <div class="stat-info">
+                    <h3>Target</h3>
+                    <p id="targetValue">70 kg</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🔥</div>
+                <div class="stat-info">
+                    <h3>Calories</h3>
+                    <p id="caloriesValue">2000 kcal</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Membership Modal -->
+    <div class="modal" id="membershipModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeMembership()">&times;</span>
+            
+            <div class="membership-header">
+                <h1>🌟 Become a FitZone Member</h1>
+                <p>Unlock premium features and accelerate your fitness journey</p>
+            </div>
+
+            <!-- Benefits Section -->
+            <div class="benefits-section">
+                <h2>Membership Benefits</h2>
+                <div class="benefits-grid">
+                    <div class="benefit-card">
+                        <div class="benefit-icon">📈</div>
+                        <h3>Track Your Progress</h3>
+                        <p>Monitor your weight, measurements, and workout history with detailed analytics and graphs</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon">🥗</div>
+                        <h3>Connect to Dietitians</h3>
+                        <p>Get personalized meal plans and nutrition advice from certified dietitians</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon">👨‍🏫</div>
+                        <h3>Online Trainer</h3>
+                        <p>Access professional trainers who guide you through workouts and form corrections</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon">👥</div>
+                        <h3>Community Access</h3>
+                        <p>Join our India-wide community, share experiences, and motivate each other</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pricing Section -->
+            <div class="pricing-section">
+                <h2>Choose Your Plan</h2>
+                <div class="pricing-grid">
+                    <div class="price-card">
+                        <div class="price-header">
+                            <h3>Progress Tracker</h3>
+                            <div class="price">₹50<span>/month</span></div>
+                        </div>
+                        <ul class="features-list">
+                            <li>✓ Track weight & measurements</li>
+                            <li>✓ Progress graphs & analytics</li>
+                            <li>✓ Workout history</li>
+                            <li>✓ Daily reminders</li>
+                        </ul>
+                        <button class="buy-btn" onclick="selectPlan('tracker', 50)">Subscribe Now</button>
+                    </div>
+
+                    <div class="price-card">
+                        <div class="price-header">
+                            <h3>Nutrition Plus</h3>
+                            <div class="price">₹150<span>/month</span></div>
+                        </div>
+                        <ul class="features-list">
+                            <li>✓ Everything in Progress Tracker</li>
+                            <li>✓ Connect with dietitians</li>
+                            <li>✓ Custom meal plans</li>
+                            <li>✓ Calorie calculator</li>
+                        </ul>
+                        <button class="buy-btn" onclick="selectPlan('nutrition', 150)">Subscribe Now</button>
+                    </div>
+
+                    <div class="price-card featured">
+                        <div class="badge">Most Popular</div>
+                        <div class="price-header">
+                            <h3>Premium Fitness</h3>
+                            <div class="price">₹299<span>/month</span></div>
+                        </div>
+                        <ul class="features-list">
+                            <li>✓ Everything in Nutrition Plus</li>
+                            <li>✓ Personal online trainer</li>
+                            <li>✓ Live workout sessions</li>
+                            <li>✓ Form correction videos</li>
+                        </ul>
+                        <button class="buy-btn" onclick="selectPlan('premium', 299)">Subscribe Now</button>
+                    </div>
+
+                    <div class="price-card">
+                        <div class="price-header">
+                            <h3>Ultimate Champion</h3>
+                            <div class="price">₹499<span>/month</span></div>
+                        </div>
+                        <ul class="features-list">
+                            <li>✓ Everything in Premium Fitness</li>
+                            <li>✓ Community access</li>
+                            <li>✓ Share experiences & photos</li>
+                            <li>✓ Connect with members</li>
+                            <li>✓ Monthly challenges & rewards</li>
+                        </ul>
+                        <button class="buy-btn" onclick="selectPlan('ultimate', 499)">Subscribe Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="fitnessplan.js"></script>
+</body>
+</html>

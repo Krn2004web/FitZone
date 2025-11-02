@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitZone - Complete Your Profile</title>
+    <link rel="stylesheet" href="userinfo.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Complete Your Profile</h1>
+            <p>Tell us about yourself to personalize your fitness journey</p>
+        </div>
+
+        <div class="form-wrapper">
+            <form id="userInfoForm" onsubmit="handleSubmit(event)">
+                <!-- Personal Information -->
+                <div class="section">
+                    <h2>Personal Information</h2>
+                    
+                    <div class="input-group">
+                        <label for="fullName">Full Name *</label>
+                        <input type="text" id="fullName" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="row">
+                        <div class="input-group">
+                            <label for="age">Age *</label>
+                            <input type="number" id="age" placeholder="Your age" min="13" max="100" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="gender">Gender *</label>
+                            <select id="gender" required>
+                                <option value="">Select gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Physical Measurements -->
+                <div class="section">
+                    <h2>Physical Measurements</h2>
+                    
+                    <div class="row">
+                        <div class="input-group">
+                            <label for="height">Height (cm) *</label>
+                            <input type="number" id="height" placeholder="e.g., 170" min="100" max="250" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="weight">Weight (kg) *</label>
+                            <input type="number" id="weight" placeholder="e.g., 70" min="30" max="300" step="0.1" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fitness Goals -->
+                <div class="section">
+                    <h2>Your Fitness Goals</h2>
+                    
+                    <div class="input-group">
+                        <label>Primary Goal *</label>
+                        <div class="goal-options">
+                            <label class="goal-card">
+                                <input type="radio" name="goal" value="weight-loss" required>
+                                <div class="goal-content">
+                                    <span class="goal-icon">🔥</span>
+                                    <span class="goal-text">Weight Loss</span>
+                                </div>
+                            </label>
+
+                            <label class="goal-card">
+                                <input type="radio" name="goal" value="muscle-gain" required>
+                                <div class="goal-content">
+                                    <span class="goal-icon">💪</span>
+                                    <span class="goal-text">Muscle Gain</span>
+                                </div>
+                            </label>
+
+                            <label class="goal-card">
+                                <input type="radio" name="goal" value="stay-fit" required>
+                                <div class="goal-content">
+                                    <span class="goal-icon">⚡</span>
+                                    <span class="goal-text">Stay Fit</span>
+                                </div>
+                            </label>
+
+                            <label class="goal-card">
+                                <input type="radio" name="goal" value="endurance" required>
+                                <div class="goal-content">
+                                    <span class="goal-icon">🏃</span>
+                                    <span class="goal-text">Build Endurance</span>
+                                </div>
+                            </label>
+
+                            <label class="goal-card">
+                                <input type="radio" name="goal" value="flexibility" required>
+                                <div class="goal-content">
+                                    <span class="goal-icon">🧘</span>
+                                    <span class="goal-text">Flexibility</span>
+                                </div>
+                            </label>
+
+                            <label class="goal-card">
+                                <input type="radio" name="goal" value="general-health" required>
+                                <div class="goal-content">
+                                    <span class="goal-icon">❤️</span>
+                                    <span class="goal-text">General Health</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="targetWeight">Target Weight (kg) - Optional</label>
+                        <input type="number" id="targetWeight" placeholder="Your target weight" min="30" max="300" step="0.1">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="additionalGoals">Additional Goals or Notes</label>
+                        <textarea id="additionalGoals" rows="4" placeholder="Tell us more about what you want to achieve..."></textarea>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit">Start My Fitness Journey</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="userinfo.js"></script>
+</body>
+</html>

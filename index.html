@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitZone - Your Fitness Journey Starts Here</title>
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+    <div class="container">
+        <div class="welcome-section">
+            <h1>Welcome to FitZone</h1>
+            <p>Transform your body, transform your life. Join thousands of members on their fitness journey. Track workouts, set goals, and achieve greatness.</p>
+        </div>
+
+        <div class="form-section">
+            <!-- Login Form -->
+            <div id="loginForm" class="form-container">
+                <h2>Login</h2>
+                <div class="success-message" id="loginSuccess"></div>
+                <form onsubmit="handleLogin(event)">
+                    <div class="input-group">
+                        <label for="loginEmail">Email or Mobile Number</label>
+                        <input type="text" id="loginEmail" placeholder="Enter your email or mobile number" required>
+                        <div class="error" id="loginEmailError"></div>
+                    </div>
+                    <div class="input-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                        <div class="error" id="loginPasswordError"></div>
+                    </div>
+                    <button type="submit" class="btn">Login</button>
+                </form>
+                <div class="switch-form">
+                    Don't have an account? <a onclick="showRegister()">Register here</a>
+                </div>
+            </div>
+
+            <!-- Register Form -->
+            <div id="registerForm" class="form-container hidden">
+                <h2>Create Account</h2>
+                <div class="success-message" id="registerSuccess"></div>
+                <form onsubmit="handleRegister(event)">
+                    <div class="input-group">
+                        <label for="registerName">Full Name</label>
+                        <input type="text" id="registerName" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="registerEmail">Email or Mobile Number</label>
+                        <input type="text" id="registerEmail" placeholder="Enter your email or mobile number" required>
+                        <div class="error" id="registerEmailError"></div>
+                    </div>
+                    <div class="input-group">
+                        <label for="registerPassword">Password</label>
+                        <input type="password" id="registerPassword" placeholder="Create a password (min 6 characters)" required>
+                        <div class="error" id="registerPasswordError"></div>
+                    </div>
+                    <button type="submit" class="btn">Register</button>
+                </form>
+                <div class="switch-form">
+                    Already have an account? <a onclick="showLogin()">Login here</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
